@@ -26,7 +26,7 @@ export default function UploadBox({ onUploaded, document }) {
 
   if (document) {
     return (
-      <div className="flex items-center justify-between bg-red-600 border border-teal/40 rounded-xl px-5 py-4">
+      <div className="flex items-center justify-between bg-teal-400 border border-teal/40 rounded-xl px-5 py-4">
         <div className="flex items-center gap-3">
           <i className="fa-solid fa-file-lines text-teal" />
           <div>
@@ -37,7 +37,7 @@ export default function UploadBox({ onUploaded, document }) {
         <button className="bg-black hover:text-white" onClick={() => {
           onUploaded(null)
         }}>
-          <Cross className="text-black" />
+          <Cross className="text-white" />
         </button>
       </div>
     );
