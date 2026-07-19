@@ -29,7 +29,7 @@ export default function Home() {
         <h1 className="font-display font-bold text-4xl leading-tight mb-4">
           Feed it a PDF. Walk away with what you <span className="text-teal">actually need.</span>
         </h1>
-        <p className="text-white/60">
+        <p className="text-black">
           Upload your notes, a textbook chapter, or a question bank. Pick a tool and get your result in seconds.
         </p>
       </header>
