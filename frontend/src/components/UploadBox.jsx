@@ -37,7 +37,7 @@ export default function UploadBox({ onUploaded, document }) {
         <button onClick={() => {
           onUploaded(null)
         }}>
-          <X className="text-black" />
+          <X />
         </button>
       </div>
     );
