@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import api from '../api/client.js';
-import {Cross} from 'lucide-react';
+import {X} from 'lucide-react';
 export default function UploadBox({ onUploaded, document }) {
   const inputRef = useRef(null);
   const [status, setStatus] = useState('idle'); // idle | uploading | error
@@ -34,10 +34,10 @@ export default function UploadBox({ onUploaded, document }) {
             <div className="text-xs font-mono text-white/40">{document.pageCount} pages</div>
           </div>
         </div>
-        <button className="bg-black hover:text-white" onClick={() => {
+        <button onClick={() => {
           onUploaded(null)
         }}>
-          <Cross className="text-white" />
+          <X className="text-black" />
         </button>
       </div>
     );
