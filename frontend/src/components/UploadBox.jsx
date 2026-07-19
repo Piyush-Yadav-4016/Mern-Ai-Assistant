@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import api from '../api/client.js';
-
+import {Cross} from 'lucide-react';
 export default function UploadBox({ onUploaded, document }) {
   const inputRef = useRef(null);
   const [status, setStatus] = useState('idle'); // idle | uploading | error
@@ -26,7 +26,7 @@ export default function UploadBox({ onUploaded, document }) {
 
   if (document) {
     return (
-      <div className="flex items-center justify-between bg-teal/10 border border-teal/40 rounded-xl px-5 py-4">
+      <div className="flex items-center justify-between bg-red-600 border border-teal/40 rounded-xl px-5 py-4">
         <div className="flex items-center gap-3">
           <i className="fa-solid fa-file-lines text-teal" />
           <div>
@@ -37,7 +37,7 @@ export default function UploadBox({ onUploaded, document }) {
         <button className="bg-black hover:text-white" onClick={() => {
           onUploaded(null)
         }}>
-          <i className="fa-solid fa-xmark text-white" />delete it
+          <Cross className="text-black" />
         </button>
       </div>
     );
