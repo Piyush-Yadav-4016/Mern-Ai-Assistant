@@ -27,44 +27,44 @@ export default function SummaryResult({ documentId, documentName }) {
   }
 
   return (
-    <div className="mt-6 bg-gray-900 border border-white/10 rounded-2xl p-6">
-      <label className="text-xs text-white/50 block mb-2">Focus on a topic (optional)</label>
-      <div className="flex gap-2 mb-4">
+    <div className="mt-6 brutalist-card p-6">
+      <label className="text-xs text-black/70 block mb-2">Focus on a topic (optional)</label>
+      <div className="flex flex-col gap-3 mb-4 sm:flex-row">
         <input
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           placeholder="e.g. Only decision trees"
-          className="flex-1 bg-gray-800 border border-white/10 focus:border-teal-400 outline-none rounded-lg px-3 py-2 text-sm text-white"
+          className="flex-1 bg-white border-4 border-black focus:border-black outline-none rounded-none px-3 py-3 text-sm text-black"
         />
         <button
           onClick={generate}
           disabled={loading}
-          className="bg-teal-500 text-white font-semibold text-sm px-5 rounded-lg disabled:opacity-50"
+          className="brutalist-button bg-black text-white font-semibold text-sm px-5 py-3 rounded-none disabled:opacity-50"
         >
           {loading ? 'Generating...' : 'Generate'}
         </button>
       </div>
-      {error && <div className="text-red-400 text-sm">{error}</div>}
+      {error && <div className="text-red-600 text-sm">{error}</div>}
 
       {result && result.bullets?.length === 0 && result.topicFound !== false && (
-        <div className="text-sm text-white/70">
+        <div className="text-sm text-black/70">
           Unable to generate a summary from this document. Try again or adjust the focus topic.
         </div>
       )}
 
       {result && result.bullets?.length > 0 && (
-        <div className="space-y-2 mt-2">
+        <div className="space-y-3 mt-2">
           {result.focusTopic && (
-            <div className="inline-block font-mono text-xs text-teal-400 bg-teal-100 rounded px-2 py-1 mb-2">
+            <div className="inline-block font-mono text-xs text-black bg-white border-4 border-black rounded-none px-2 py-1 mb-2">
               Focused on: {result.focusTopic}
             </div>
           )}
           {result.bullets.map((b, i) => (
             <div
               key={i}
-              className="flex gap-2 bg-gray-800 border border-white/10 rounded-lg px-3 py-2 text-sm text-white/80"
+              className="flex gap-3 bg-white border-4 border-black rounded-none px-4 py-3 text-sm text-black"
             >
-              <i className="fa-solid fa-caret-right text-teal-400 mt-1 text-xs" />
+              <span className="font-bold text-black">{i + 1}.</span>
               <span>{b}</span>
             </div>
           ))}
