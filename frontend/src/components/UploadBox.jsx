@@ -34,10 +34,10 @@ export default function UploadBox({ onUploaded, document }) {
             <div className="text-xs font-mono text-white/40">{document.pageCount} pages</div>
           </div>
         </div>
-        <button className="text-white/40 hover:text-white" onClick={() => {
+        <button className="bg-black hover:text-white" onClick={() => {
           onUploaded(null)
         }}>
-          <i className="fa-solid fa-xmark text-black" />
+          <i className="fa-solid fa-xmark text-white" />
         </button>
       </div>
     );
