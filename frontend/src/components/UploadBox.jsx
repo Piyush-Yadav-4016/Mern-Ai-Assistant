@@ -37,7 +37,7 @@ export default function UploadBox({ onUploaded, document }) {
         <button className="text-white/40 hover:text-white" onClick={() => {
           onUploaded(null)
         }}>
-          <i className="fa-solid fa-xmark" />
+          <i className="fa-solid fa-xmark text-black" />
         </button>
       </div>
     );
